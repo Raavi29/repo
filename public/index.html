@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Cloakroom</title>
+  <meta name="description" content="Hand in a file, get a ticket number, and collect the file from any device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">File Cloakroom</a>
+    <form class="collect" id="collect">
+      <label for="number">Have a ticket?</label>
+      <input id="number" name="number" autocomplete="off" autocapitalize="characters" spellcheck="false"
+             placeholder="K7QP-4M2X-9TRD" maxlength="20" required>
+      <button type="submit">Find file</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="handIn">
+      <h1>Hand in a file. Take a ticket.</h1>
+      <form id="upload">
+        <label class="counter" id="counter" for="file">
+          <input type="file" id="file" name="file">
+          <span class="counter-main" id="picked">Drop a file here or choose one</span>
+          <span class="counter-note" id="limit"></span>
+        </label>
+        <div class="row">
+          <fieldset>
+            <legend>Keep it for</legend>
+            <label><input type="radio" name="keepHours" value="1"><span>1 hour</span></label>
+            <label><input type="radio" name="keepHours" value="24" checked><span>1 day</span></label>
+            <label><input type="radio" name="keepHours" value="72"><span>3 days</span></label>
+            <label><input type="radio" name="keepHours" value="168"><span>1 week</span></label>
+          </fieldset>
+          <button class="primary" type="submit" id="send">Hand in file</button>
+        </div>
+        <progress id="progress" max="100" value="0" hidden aria-label="Upload progress"></progress>
+      </form>
+    </section>
+
+    <p class="message" id="message" role="status" aria-live="polite" hidden></p>
+
+    <article class="ticket" id="ticket" tabindex="-1" hidden>
+      <div class="claim">
+        <p class="ticket-number" id="ticketNumber"></p>
+        <p class="ticket-file" id="ticketFile"></p>
+        <p class="ticket-meta" id="ticketMeta"></p>
+        <div class="actions">
+          <a class="primary" id="download" download>Download file</a>
+          <button type="button" id="copy">Copy link</button>
+        </div>
+      </div>
+      <div class="stub" id="stub">
+        <p>This half stays with you. Only this browser can take the file back.</p>
+        <button type="button" id="takeBack">Delete file</button>
+      </div>
+    </article>
+
+    <section id="mine" hidden>
+      <h2>Files you handed in</h2>
+      <ul id="mineList"></ul>
+    </section>
+  </main>
+
+  <noscript><p class="message">Turn on JavaScript to hand in or collect files.</p></noscript>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

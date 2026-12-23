@@ -1,0 +1,27 @@
+{
+  "name": "file-cloakroom",
+  "version": "1.0.0",
+  "description": "File upload and download web app with Node.js, Express and SQLite",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "author": "Parneet Kaur (Raavi29)",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

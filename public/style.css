@@ -1,0 +1,160 @@
+@font-face { font-family: "Zilla Slab"; src: url("/fonts/zilla-slab-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url("/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("/fonts/public-sans-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --wall: #0d5445;
+  --wall-deep: #083d32;
+  --brass: #d9b45b;
+  --ticket: #ffd447;
+  --ticket-shade: #f0bf22;
+  --ink: #10231d;
+  --light: #eaf4ef;
+  --stamp: #b3261e;
+  --slab: "Zilla Slab", Rockwell, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--light);
+  font: 400 1rem/1.5 "Public Sans", system-ui, sans-serif;
+}
+
+h1, h2, .name { font-family: var(--slab); font-weight: 700; line-height: 1.1; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 1.5rem; max-width: 14ch; }
+h2 { font-size: 1.5rem; margin: 0 0 .75rem; }
+
+button, .primary, input { font: inherit; }
+button, a.primary {
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: .6rem 1.1rem;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button.primary { background: var(--ticket); border-color: var(--ticket); color: var(--ink); }
+button.primary:hover { background: #ffe07a; border-color: #ffe07a; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--ticket); outline-offset: 3px; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: var(--wall-deep);
+}
+.name { color: var(--light); font-size: 1.4rem; text-decoration: none; }
+.collect { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.collect input {
+  width: 11.5rem;
+  padding: .55rem .7rem;
+  border: 2px solid var(--brass);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-transform: uppercase;
+}
+.collect input::placeholder { color: #9cc0b3; }
+
+main { max-width: 58rem; margin: 0 auto; padding: clamp(2rem, 7vw, 4.5rem) clamp(1rem, 5vw, 2rem) 4rem; }
+
+/* The counter: a hatch in the wall with a brass ledge. */
+.counter {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: .4rem;
+  min-height: 13rem;
+  padding: 1.5rem;
+  background: var(--wall-deep);
+  border-bottom: 12px solid var(--brass);
+  cursor: pointer;
+}
+.counter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.counter:focus-within { outline: 3px solid var(--ticket); outline-offset: 3px; }
+.counter:hover, .counter.over { background: #06332a; }
+.counter.over { border-bottom-color: var(--ticket); }
+.counter-main { font: 500 1.5rem/1.3 var(--slab); overflow-wrap: anywhere; }
+.counter-note { color: #b9d6cb; }
+
+.row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 1.25rem; }
+fieldset { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; border: 0; margin: 0; padding: 0; }
+legend { float: left; margin-right: .6rem; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: block; padding: .4rem .8rem; border-radius: 4px; cursor: pointer; border: 2px solid #3b7d6d; }
+fieldset input:checked + span { background: var(--light); border-color: var(--light); color: var(--ink); font-weight: 600; }
+fieldset input:focus-visible + span { outline: 3px solid var(--ticket); outline-offset: 2px; }
+
+progress { width: 100%; height: 10px; margin-top: 1.25rem; accent-color: var(--ticket); }
+
+.message { margin: 1.5rem 0 0; padding: .8rem 1rem; background: var(--light); color: var(--ink); border-left: 8px solid var(--brass); }
+.message.bad { border-left-color: var(--stamp); }
+
+/* The ticket: notches on the sides and a perforation where the stub tears off. */
+.ticket {
+  --notch: 14px;
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  margin-top: 2.5rem;
+  color: var(--ink);
+  background: var(--ticket);
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+/* Someone opening a ticket link wants the ticket first. */
+.visiting main { display: flex; flex-direction: column; }
+.visiting #ticket, .visiting #message { order: -1; margin: 0 0 3.5rem; }
+.visiting h1 { font-size: 2rem; max-width: none; }
+
+.ticket:focus { outline: none; }
+.ticket.whole { grid-template-columns: 1fr; }
+.ticket.new { animation: print .5s cubic-bezier(.2, .8, .3, 1); }
+@keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(-24px); } to { clip-path: inset(0); transform: none; } }
+.claim { padding: 2rem 2rem 2rem 2.8rem; min-width: 0; }
+.ticket-number { margin: 0; font: 700 clamp(1.7rem, 5.5vw, 3rem)/1 var(--slab); letter-spacing: .02em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.ticket-file { margin: 1.25rem 0 0; font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
+.ticket-meta { margin: .1rem 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.actions .primary { background: var(--ink); border-color: var(--ink); color: var(--ticket); }
+.ticket :focus-visible { outline-color: var(--ink); }
+.stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem 2.5rem 2rem 1.5rem;
+  background: var(--ticket-shade);
+  border-left: 3px dashed var(--wall);
+  font-size: .95rem;
+}
+.stub p { margin: 0; }
+.stub button { color: var(--stamp); }
+
+#mine { margin-top: 3.5rem; }
+#mineList { list-style: none; margin: 0; padding: 0; }
+#mineList li { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid #3b7d6d; }
+#mineList a { color: var(--ticket); font: 700 1.125rem var(--slab); font-variant-numeric: lining-nums; }
+#mineList .file { flex: 1 1 14rem; overflow-wrap: anywhere; }
+#mineList .until { color: #b9d6cb; }
+
+@media (max-width: 42rem) {
+  .ticket { grid-template-columns: 1fr; }
+  .claim { padding: 1.75rem; }
+  .stub { border-left: 0; border-top: 3px dashed var(--wall); padding: 1.5rem 1.75rem; }
+  .row .primary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ticket.new { animation: none; } }
